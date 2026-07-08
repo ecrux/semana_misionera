@@ -1,0 +1,12 @@
+{
+  "name": "hablemos-del-evangelio",
+  "version": "1.0.0",
+  "description": "Foro conversatorio con preguntas anonimas - Hablemos del Evangelio",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

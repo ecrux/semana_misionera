@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hablemos del Evangelio · Foro Conversatorio</title>
+<style>
+:root{--navy:#0a1226;--navy2:#070c1a;--panel:#111b34;--panel2:#0e1730;
+ --gold:#e7c15a;--gold2:#f6e3a1;--ink:#f4f1e6;--muted:#a9b2c9;--ok:#3ecf8e;--red:#e0556c;--line:rgba(231,193,90,.22)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);
+ background:radial-gradient(130% 100% at 50% 0%,#152146 0%,#0a1226 55%,#05070f 100%);min-height:100%}
+.wrap{max-width:820px;margin:0 auto;padding:20px}
+.title-serif{font-family:Georgia,'Times New Roman',serif}
+.gold{color:var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;justify-content:center;text-align:center;flex-direction:column;margin:14px 0 6px}
+.brand h1{font-family:Georgia,serif;font-size:clamp(26px,6vw,44px);letter-spacing:.02em;
+ background:linear-gradient(180deg,#fff,var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .lema{color:var(--muted);letter-spacing:.28em;text-transform:uppercase;font-size:12px;margin-top:2px}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+ border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:none;
+ border-radius:12px;padding:14px 18px;font-size:16px;font-weight:600;transition:.15s;text-decoration:none}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405}
+.btn-gold:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--line)}
+.btn-red{background:transparent;color:var(--red);border:1px solid rgba(224,85,108,.4)}
+.btn-ok{background:transparent;color:var(--ok);border:1px solid rgba(62,207,142,.4)}
+.full{width:100%}
+textarea{width:100%;min-height:150px;border-radius:14px;border:1px solid var(--line);background:#0c1430;
+ color:var(--ink);padding:16px;font-size:18px;resize:vertical;outline:none}
+textarea:focus{border-color:var(--gold)}
+input.code{width:100%;border-radius:12px;border:1px solid var(--line);background:#0c1430;color:var(--ink);
+ padding:14px;font-size:18px;letter-spacing:.2em;text-align:center;outline:none}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:12px;
+ border:1px solid var(--line);color:var(--gold)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.dot.off{background:var(--red)}
+.status{position:fixed;top:10px;right:12px;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);z-index:50}
+/* landing */
+.tiles{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+@media(min-width:620px){.tiles{grid-template-columns:1fr 1fr 1fr}}
+.tile{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:22px 16px}
+.tile .ic{font-size:34px}
+.tile h3{font-size:18px}
+.tile p{font-size:13px;color:var(--muted)}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px}
+.qrbox img{width:220px;height:220px;background:#fff;border-radius:14px;padding:8px}
+.link{word-break:break-all;color:var(--gold);font-size:13px}
+/* moderator */
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tab{flex:1;text-align:center;padding:10px;border-radius:10px;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:14px}
+.tab.active{background:rgba(231,193,90,.14);color:var(--gold);border-color:var(--gold)}
+.qlist{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0c1430}
+.q.shown{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset,0 0 24px rgba(231,193,90,.15)}
+.q .txt{font-size:17px;line-height:1.4;margin-bottom:10px;white-space:pre-wrap}
+.q .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.q .time{font-size:12px;color:var(--muted)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap}
+.q .acts .btn{padding:9px 12px;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+/* screen */
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:5vh 6vw;text-align:center;overflow:hidden}
+.screen .lema-top{position:absolute;top:4vh;left:0;right:0;color:var(--gold);letter-spacing:.3em;
+ text-transform:uppercase;font-size:min(2.4vw,18px)}
+.screen .qtext{font-family:Georgia,serif;font-size:clamp(30px,6vw,84px);line-height:1.22;max-width:1500px;
+ background:linear-gradient(180deg,#fff,#f6e3a1 70%,#e7c15a);-webkit-background-clip:text;background-clip:text;color:transparent;
+ text-shadow:0 6px 40px rgba(231,193,90,.15)}
+.screen .kick{position:absolute;bottom:5vh;left:0;right:0;color:var(--muted);font-size:min(2.2vw,16px);letter-spacing:.2em;text-transform:uppercase}
+.screen.idle .qtext{font-size:clamp(28px,5vw,60px)}
+.idle-invite{display:flex;flex-direction:column;align-items:center;gap:18px}
+.idle-invite img{width:min(34vh,300px);height:min(34vh,300px);background:#fff;border-radius:18px;padding:10px}
+.globe-bg{position:absolute;inset:-10%;opacity:.16;pointer-events:none}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0c1430;border:1px solid var(--gold);
+ color:var(--gold);padding:12px 18px;border-radius:12px;opacity:0;transition:.3s;z-index:80}
+.toast.show{opacity:1}
+.help{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
+kbd{background:#0c1430;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="status"><span class="dot" id="netdot"></span><span id="netlabel">Conectando…</span></div>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+/* ================= CONFIG ================= */
+const ROOM = "hde-ipuc-7fk9q2";      // Sala única del evento (puedes cambiarla)
+const MOD_CODE = "IPUC2026";          // Código para Moderador y Pantalla (cámbialo)
+const LEMA = "Hablemos del Evangelio";
+const SUBTITULO = "Foro Conversatorio · Preguntas anónimas";
+const BROKERS = ["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"];
+/* ========================================= */
+
+const T={ q:`hde/${ROOM}/q`, screen:`hde/${ROOM}/screen`, state:`hde/${ROOM}/state` };
+const app=document.getElementById('app');
+const toastEl=document.getElementById('toast');
+let client=null, connected=false, brokerIdx=0, role=null;
+const subs=[];
+
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>toastEl.classList.remove('show'),2200);}
+function net(on){connected=on;document.getElementById('netdot').className='dot '+(on?'on':'off');
+ document.getElementById('netlabel').textContent=on?'En línea':'Reconectando…';}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function submitURL(){return location.origin+location.pathname+'#preguntar';}
+function qrURL(data,size){return 'https://api.qrserver.com/v1/create-qr-code/?size='+size+'x'+size+'&margin=0&data='+encodeURIComponent(data);}
+function fmtTime(ts){const d=new Date(ts);return d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});}
+
+/* ---------- MQTT ---------- */
+function connect(onReady){
+  const url=BROKERS[brokerIdx%BROKERS.length];
+  const cid=(role||'x')+'-'+uid();
+  try{ client=mqtt.connect(url,{clientId:cid,clean:true,reconnectPeriod:2500,connectTimeout:6000,keepalive:30}); }
+  catch(e){ brokerIdx++; setTimeout(()=>connect(onReady),1500); return; }
+  let everConnected=false;
+  client.on('connect',()=>{everConnected=true;net(true);subs.forEach(s=>client.subscribe(s.topic,{qos:0}));onReady&&onReady();});
+  client.on('reconnect',()=>net(false));
+  client.on('close',()=>{net(false); if(!everConnected){brokerIdx++;}});
+  client.on('error',()=>{net(false);});
+  client.on('message',(topic,payload)=>{
+    let data; try{data=JSON.parse(payload.toString());}catch(_){return;}
+    subs.forEach(s=>{if(s.topic===topic)s.cb(data);});
+  });
+}
+function sub(topic,cb){subs.push({topic,cb}); if(connected&&client)client.subscribe(topic,{qos:0});}
+function pub(topic,obj,retain){ if(client)client.publish(topic,JSON.stringify(obj),{qos:0,retain:!!retain}); }
+
+/* ================= ROUTER ================= */
+function route(){
+  const h=(location.hash||'#inicio').replace('#','');
+  role = h==='preguntar'?'ask' : h==='moderador'?'mod' : h==='pantalla'?'screen' : 'home';
+  if(role==='home') renderHome();
+  else if(role==='ask') renderAsk();
+  else if(role==='mod') gate(renderMod);
+  else if(role==='screen') gate(renderScreen);
+}
+window.addEventListener('hashchange',()=>location.reload());
+
+/* ---------- GATE (código) ---------- */
+function gate(next){
+  if(sessionStorage.getItem('hde_ok')==='1'){next();return;}
+  app.innerHTML=`<div class="wrap"><div class="brand"><h1 class="title-serif">${LEMA}</h1><div class="lema">${SUBTITULO}</div></div>
+   <div class="card" style="max-width:420px;margin:30px auto">
+     <h3 class="center" style="margin-bottom:6px">Acceso restringido</h3>
+     <p class="muted center" style="margin-bottom:16px">Ingresa el código para continuar</p>
+     <input class="code" id="code" placeholder="CÓDIGO" autocomplete="off">
+     <div style="height:12px"></div>
+     <button class="btn btn-gold full" id="go">Entrar</button>
+     <p class="help center" id="err"></p>
+   </div></div>`;
+  const inp=document.getElementById('code');inp.focus();
+  const go=()=>{ if(inp.value.trim()===MOD_CODE){sessionStorage.setItem('hde_ok','1');next();}
+    else{document.getElementById('err').textContent='Código incorrecto.';inp.value='';} };
+  document.getElementById('go').onclick=go;
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+}
+
+/* ================= HOME ================= */
+function renderHome(){
+  app.innerHTML=`<div class="wrap">
+    <div class="brand"><h1 class="title-serif">${LEMA}</h1><div class="lema">${SUBTITULO}</div></div>
+    <div class="tiles">
+      <a class="card tile" href="#preguntar"><div class="ic">✍️</div><h3>Escribir pregunta</h3><p>Para el público (celular). Anónimo.</p></a>
+      <a class="card tile" href="#moderador"><div class="ic">🛡️</div><h3>Moderador</h3><p>Revisa y elige las preguntas. Requiere código.</p></a>
+      <a class="card tile" href="#pantalla"><div class="ic">📺</div><h3>Pantalla</h3><p>Vista para proyectar. Requiere código.</p></a>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 class="center">Enlace para el público</h3>
+      <div class="qrbox">
+        <img src="${qrURL(submitURL(),240)}" alt="QR">
+        <div class="link">${submitURL()}</div>
+        <p class="help center">Comparte este enlace o QR para que envíen sus preguntas.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ================= ASK (público) ================= */
+function renderAsk(){
+  connect();
+  const last=+(localStorage.getItem('hde_last')||0);
+  app.innerHTML=`<div class="wrap">
+    <div class="brand"><h1 class="title-serif">${LEMA}</h1><div class="lema">Tu pregunta es anónima</div></div>
+    <div class="card">
+      <label class="muted" style="font-size:14px">Escribe tu pregunta sobre el evangelio</label>
+      <div style="height:8px"></div>
+      <textarea id="q" maxlength="280" placeholder="Ej: ¿Cómo puedo tener certeza de mi salvación?"></textarea>
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:6px">
+        <span class="muted" id="cnt" style="font-size:13px">0 / 280</span>
+        <span class="badge"><span class="dot" id="d2"></span> Anónimo</span>
+      </div>
+      <div style="height:12px"></div>
+      <button class="btn btn-gold full" id="send">Enviar pregunta</button>
+      <p class="help center">No pedimos tu nombre. Nadie verá quién la escribió.</p>
+    </div>
+  </div>`;
+  const q=document.getElementById('q'), cnt=document.getElementById('cnt'), send=document.getElementById('send');
+  q.addEventListener('input',()=>cnt.textContent=q.value.length+' / 280');
+  send.onclick=()=>{
+    const text=q.value.trim();
+    if(text.length<3){toast('Escribe tu pregunta primero');return;}
+    const now=Date.now();
+    if(now-(+localStorage.getItem('hde_last')||0)<8000){toast('Espera unos segundos antes de enviar otra');return;}
+    pub(T.q,{id:uid(),text:text,ts:now});
+    localStorage.setItem('hde_last',now);
+    q.value='';cnt.textContent='0 / 280';
+    toast('¡Pregunta enviada! Gracias 🙏');
+  };
+}
+
+/* ================= MODERADOR ================= */
+function renderMod(){
+  role='mod';
+  let questions=loadState();
+  let filter='pendiente';
+  let currentId=null;
+  connect();
+  sub(T.q,(m)=>{ if(!m||!m.id||!m.text)return;
+    if(!questions.find(x=>x.id===m.id)){ questions.unshift({id:m.id,text:m.text,ts:m.ts||Date.now(),status:'pendiente'}); saveState(questions); publishState(questions); paint(); toast('Nueva pregunta'); }
+  });
+  sub(T.state,(m)=>{ if(Array.isArray(m)){ merge(questions,m); saveState(questions); paint(); } });
+  sub(T.screen,(m)=>{ currentId=(m&&m.id)||null; paint(); });
+
+  app.innerHTML=`<div class="wrap">
+    <div class="brand"><h1 class="title-serif" style="font-size:28px">Panel del Moderador</h1><div class="lema">${LEMA}</div></div>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div class="badge"><span>Pendientes:</span> <b id="cp">0</b></div>
+      <div class="row">
+        <a class="btn btn-ghost" href="#pantalla" target="_blank" rel="noopener">Abrir pantalla ↗</a>
+        <button class="btn btn-red" id="clr">Limpiar pantalla</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" data-f="pendiente">Pendientes</div>
+      <div class="tab" data-f="atendida">Atendidas</div>
+      <div class="tab" data-f="todas">Todas</div>
+    </div>
+    <div class="qlist" id="list"></div>
+    <div class="card" style="margin-top:18px">
+      <h3 class="center">Invitar al público</h3>
+      <div class="qrbox"><img src="${qrURL(submitURL(),200)}"><div class="link">${submitURL()}</div></div>
+    </div>
+  </div>`;
+
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{filter=t.dataset.f;
+    document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));paint();});
+  document.getElementById('clr').onclick=()=>{ pub(T.screen,{clear:true,ts:Date.now()},true); currentId=null; toast('Pantalla limpia'); paint(); };
+
+  function show(item){ pub(T.screen,{id:item.id,text:item.text,ts:Date.now()},true); item.status='atendida'; currentId=item.id; saveState(questions); publishState(questions); paint(); }
+  function setStatus(item,st){ item.status=st; saveState(questions); publishState(questions); paint(); }
+  function del(item){ const i=questions.indexOf(item); if(i>=0)questions.splice(i,1); saveState(questions); publishState(questions); paint(); }
+
+  function paint(){
+    const pend=questions.filter(q=>q.status==='pendiente').length;
+    document.getElementById('cp').textContent=pend;
+    const list=document.getElementById('list');
+    let arr=questions.filter(q=>filter==='todas'?true:q.status===filter);
+    if(!arr.length){list.innerHTML=`<div class="empty">No hay preguntas ${filter==='pendiente'?'pendientes':filter==='atendida'?'atendidas':''} por ahora.</div>`;return;}
+    list.innerHTML='';
+    arr.forEach(item=>{
+      const el=document.createElement('div');
+      el.className='q'+(item.id===currentId?' shown':'');
+      el.innerHTML=`<div class="meta"><span class="time">${fmtTime(item.ts)}</span>${item.id===currentId?'<span class="badge">● EN PANTALLA</span>':''}</div>
+        <div class="txt">${esc(item.text)}</div>
+        <div class="acts">
+          <button class="btn btn-gold b-show">📺 Mostrar</button>
+          ${item.status!=='atendida'?'<button class="btn btn-ok b-done">✓ Atendida</button>':'<button class="btn btn-ghost b-pend">↩ Pendiente</button>'}
+          <button class="btn btn-red b-del">🗑</button>
+        </div>`;
+      el.querySelector('.b-show').onclick=()=>show(item);
+      const bd=el.querySelector('.b-done'); if(bd)bd.onclick=()=>setStatus(item,'atendida');
+      const bp=el.querySelector('.b-pend'); if(bp)bp.onclick=()=>setStatus(item,'pendiente');
+      el.querySelector('.b-del').onclick=()=>{ if(confirm('¿Eliminar esta pregunta?'))del(item); };
+      list.appendChild(el);
+    });
+  }
+  function publishState(qs){ pub(T.state, qs.slice(0,200), true); }
+  paint();
+}
+function loadState(){ try{return JSON.parse(localStorage.getItem('hde_q_'+ROOM))||[];}catch(_){return[];} }
+function saveState(qs){ localStorage.setItem('hde_q_'+ROOM, JSON.stringify(qs.slice(0,200))); }
+function merge(local,remote){ remote.forEach(r=>{ const f=local.find(x=>x.id===r.id); if(!f)local.push(r); });
+  local.sort((a,b)=>b.ts-a.ts); }
+
+/* ================= PANTALLA ================= */
+function renderScreen(){
+  role='screen'; connect();
+  app.innerHTML=`<div class="screen idle" id="scr">
+     <div class="globe-bg" id="globe"></div>
+     <div class="lema-top">${LEMA}</div>
+     <div id="content"></div>
+     <div class="kick">Envía tu pregunta de forma anónima</div>
+   </div>`;
+  drawGlobe(document.getElementById('globe'));
+  const scr=document.getElementById('scr'), content=document.getElementById('content');
+  function idle(){ scr.classList.add('idle');
+    content.innerHTML=`<div class="idle-invite">
+      <div class="qtext">Escanea y envía tu pregunta</div>
+      <img src="${qrURL(submitURL(),300)}" alt="QR">
+      <div class="link" style="font-size:16px">${submitURL()}</div>
+    </div>`; }
+  function showQ(text){ scr.classList.remove('idle'); content.innerHTML=`<div class="qtext">${esc(text)}</div>`; }
+  idle();
+  sub(T.screen,(m)=>{ if(m&&m.text&&!m.clear) showQ(m.text); else idle(); });
+  document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}});
+}
+function drawGlobe(host){
+  const NS="http://www.w3.org/2000/svg";const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 1000 700");svg.setAttribute("preserveAspectRatio","xMidYMid slice");
+  svg.style.width="100%";svg.style.height="100%";
+  const cx=500,cy=350,R=330;const g=document.createElementNS(NS,"g");
+  g.setAttribute("fill","none");g.setAttribute("stroke","#8aa0e0");g.setAttribute("stroke-width","1.1");
+  const c=document.createElementNS(NS,"circle");c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",R);g.appendChild(c);
+  for(let i=1;i<6;i++){const y=cy-R+2*R*i/6,dx=Math.sqrt(Math.max(0,R*R-(y-cy)**2));
+    const l=document.createElementNS(NS,"line");l.setAttribute("x1",cx-dx);l.setAttribute("y1",y);l.setAttribute("x2",cx+dx);l.setAttribute("y2",y);g.appendChild(l);}
+  for(let i=0;i<7;i++){const e=document.createElementNS(NS,"ellipse");e.setAttribute("cx",cx);e.setAttribute("cy",cy);
+    e.setAttribute("rx",Math.abs(R*Math.cos(Math.PI*i/6)));e.setAttribute("ry",R);g.appendChild(e);}
+  svg.appendChild(g);host.appendChild(svg);
+}
+
+route();
+</script>
+</body>
+</html>
